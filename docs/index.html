@@ -19,7 +19,9 @@
 @supports (transition-timing-function: linear(0, 1)) { :root { --spring: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.017 20.5%, 1.041 24.6%, 1.03 30.4%, .998 45%, 1); } }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.7 -apple-system, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+html { background: var(--paper); }
+#wave { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+body { margin: 0; color: var(--ink); font: 400 17px/1.7 -apple-system, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 h1, h2, h3, p, ol, ul, figure { margin: 0; } ol, ul { padding: 0; list-style: none; }
 a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 button { font: inherit; color: inherit; }
@@ -30,7 +32,9 @@ button { font: inherit; color: inherit; }
 .js .rv.in { opacity: 1; transform: none; filter: none; }
 
 /* 頁首 */
-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+header { position: sticky; top: 0; z-index: 20; background: rgba(247,247,243,.8); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; padding: 13px 0; }
+#film, #install, #coffee { scroll-margin-top: 84px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; text-decoration: none; }
 .brand img { width: 34px; height: 34px; border-radius: 9px; }
 .brand span { font-weight: 400; font-size: 14px; color: var(--soft); }
@@ -56,7 +60,7 @@ h1 em { font-style: normal; color: var(--accent); }
 .stage { width: 100%; margin-top: 8px; container-type: inline-size; perspective: 1500px; --t: 0; }
 .tiltbox { transform-origin: 50% 0; transform: rotateX(calc(var(--t) * 17deg)) scale(calc(1 - var(--t) * .05)); }
 @media (min-width: 981px) { .tiltbox { transform-origin: 100% 55%; transform: rotateY(-9deg) rotateX(2.5deg); transition: transform 1.1s var(--spring); } .demo:hover .tiltbox, .demo:focus-within .tiltbox { transform: none; } }
-.mac { position: relative; border-radius: 18px; background: var(--card); box-shadow: 0 0 0 1px rgba(33,41,38,.08), 0 2px 4px rgba(33,41,38,.04), 0 18px 30px -16px rgba(33,41,38,.16), 0 50px 90px -40px rgba(33,41,38,.34); overflow: hidden; text-align: left; }
+.mac { position: relative; border-radius: 18px; background: rgba(255,255,255,.7); -webkit-backdrop-filter: blur(22px) saturate(1.3); backdrop-filter: blur(22px) saturate(1.3); box-shadow: 0 0 0 1px rgba(33,41,38,.08), 0 2px 4px rgba(33,41,38,.04), 0 18px 30px -16px rgba(33,41,38,.16), 0 50px 90px -40px rgba(33,41,38,.34); overflow: hidden; text-align: left; }
 .bar { display: flex; align-items: center; gap: 7px; height: 46px; padding: 0 14px; border-bottom: 1px solid var(--line); }
 .bar > i { width: 11px; height: 11px; border-radius: 50%; background: rgba(33,41,38,.13); }
 .bar > b { flex: 1; text-align: center; font-size: 13px; font-weight: 500; color: var(--soft); transition: filter .25s, opacity .25s; }
@@ -110,7 +114,8 @@ mark.sel { background: rgba(31,102,79,.16); } mark.swap { filter: blur(5px); }
 .pill svg { width: 15px; height: 15px; }
 .said { position: absolute; left: 14px; right: 14px; bottom: calc(100% + 10px); width: fit-content; max-width: calc(100% - 28px); margin: 0 auto; padding: 9px 16px; border-radius: 14px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 10px 20px -12px rgba(33,41,38,.2); font-size: 15.5px; line-height: 1.6; text-align: left; opacity: 0; transform: translateY(-6px) scale(.97); transition: opacity .25s, transform .5s var(--spring); }
 .said.on { opacity: 1; transform: none; }
-.said b { margin-right: 10px; color: var(--accent); font-weight: 600; font-size: 13.5px; }
+.said { display: flex; align-items: baseline; white-space: nowrap; } .said .tail { flex: 1; min-width: 0; display: flex; justify-content: flex-end; overflow: hidden; }
+.said b { flex: none; margin-right: 10px; color: var(--accent); font-weight: 600; font-size: 13.5px; }
 .cut { display: inline-block; white-space: nowrap; overflow: hidden; vertical-align: bottom; transition: max-width .5s var(--spring), opacity .35s, color .2s; }
 .cut.x { color: var(--faint); text-decoration: line-through; } .cut.gone { opacity: 0; }
 .keys { display: flex; align-items: center; gap: 12px; }
@@ -130,8 +135,11 @@ mark.sel { background: rgba(31,102,79,.16); } mark.swap { filter: blur(5px); }
 .fine { margin-top: 6px; font-size: 14px; color: var(--soft); text-align: center; }
 
 /* 深色那一段：為什麼叫原聲 */
-.dark { margin-top: 76px; background: var(--green); color: var(--ivory); }
-.dark .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; padding: 80px 0 40px; }
+.dark { margin-top: 76px; background: rgba(18,51,43,.93); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--ivory); }
+.film { position: relative; width: var(--wrap); margin: 0 auto; padding-top: 76px; }
+.film video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; background: #f7f9f2; box-shadow: 0 0 0 1px rgba(245,242,227,.16), 0 50px 90px -40px rgba(0,0,0,.6); }
+.film .play { position: absolute; inset: 76px 0 0; border: 0; border-radius: 20px; background: none; cursor: pointer; }
+.dark .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; padding: 76px 0 40px; }
 .kick { font-size: 14px; letter-spacing: .08em; color: rgba(245,242,227,.6); }
 .num { display: flex; margin-top: 8px; font-size: clamp(64px, 10.5vw, 136px); line-height: 1.1; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
 .num .d { height: 1.1em; overflow: hidden; } .num .d span { display: block; transition: transform 2.2s var(--spring); }
@@ -158,7 +166,7 @@ h2 { font-size: clamp(30px, 4.2vw, 48px); line-height: 1.25; font-weight: 600; l
 .spec li { padding: 7px 15px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line); font-size: 15px; }
 .spec li b { font-weight: 600; }
 .how { margin-top: 14px; color: var(--soft); font-size: 15px; }
-.box { padding: 26px; border-radius: 24px; background: var(--card); text-align: left; box-shadow: 0 0 0 1px rgba(33,41,38,.08), 0 40px 70px -40px rgba(33,41,38,.3); }
+.box { padding: 26px; border-radius: 24px; background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(22px) saturate(1.3); backdrop-filter: blur(22px) saturate(1.3); text-align: left; box-shadow: 0 0 0 1px rgba(33,41,38,.08), 0 40px 70px -40px rgba(33,41,38,.3); }
 .seg { display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 14px; background: rgba(33,41,38,.06); position: relative; }
 .seg::before { content: ""; position: absolute; inset: 4px 50% 4px 4px; border-radius: 10px; background: var(--card); box-shadow: 0 2px 6px -2px rgba(33,41,38,.3); transition: transform .55s var(--spring); }
 .seg:has(button:last-child[aria-selected="true"])::before { transform: translateX(100%); }
@@ -196,12 +204,6 @@ footer { margin-top: 84px; border-top: 1px solid var(--line); padding: 30px 0 48
 footer ul { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-bottom: 10px; }
 footer a { display: inline-block; padding: 8px 0; }
 
-dialog { width: min(1100px, 100% - 32px); padding: 0; border: 0; border-radius: 18px; background: #000; overflow: hidden; box-shadow: 0 40px 120px rgba(0,0,0,.5); }
-dialog::backdrop { background: rgba(18,51,43,.78); backdrop-filter: blur(8px); }
-dialog video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #f7f9f2; }
-dialog form { position: absolute; top: 10px; right: 10px; }
-dialog form button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(18,51,43,.7); color: var(--ivory); font-size: 20px; cursor: pointer; }
-
 @media (max-width: 980px) {
   .hero { grid-template-columns: 1fr; gap: 38px; text-align: center; padding-top: 30px; }
   h1 { font-size: clamp(44px, 9.4vw, 92px); } .lede { margin-inline: auto; max-width: 26em; } .cta { justify-content: center; }
@@ -213,7 +215,7 @@ dialog form button { width: 44px; height: 44px; border: 0; border-radius: 50%; b
 }
 @media (max-width: 640px) {
   :root { --wrap: calc(100% - 36px); }
-  header { padding: 12px 0; }
+  header .wrap { padding: 9px 0; }
   .hero { gap: 22px; padding-top: 8px; } .eyebrow { display: none; } h1 { margin-top: 0; } .lede { margin-top: 14px; } .lede span { display: none; }
   .cta { flex-wrap: nowrap; gap: 10px; margin-top: 20px; } .cta .btn { padding: 0 18px; font-size: 16px; }
   .tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; } .tabs::-webkit-scrollbar { display: none; }
@@ -224,7 +226,7 @@ dialog form button { width: 44px; height: 44px; border: 0; border-radius: 50%; b
   #v-note h3 { font-size: 23px; margin-bottom: 8px; } #n-lines p { font-size: 16px; line-height: 1.85; }
   #v-meet header b { font-size: 19px; } #v-meet li { font-size: 15px; gap: 8px; } .sum { margin-top: 8px; padding: 10px 14px; } .sum p { font-size: 14.5px; line-height: 1.75; }
   .said { font-size: 14.5px; } .key { width: 76px; height: 76px; }
-  .dark { margin-top: 48px; } .dark .wrap { gap: 44px; padding-top: 60px; } .facts li { padding: 13px 0; } .facts b { font-size: 17px; } .facts span { font-size: 14px; }
+  .dark { margin-top: 48px; } .film { padding-top: 40px; } .film video { border-radius: 14px; } .film .play { inset: 40px 0 0; } .dark .wrap { gap: 44px; padding-top: 52px; } .facts li { padding: 13px 0; } .facts b { font-size: 17px; } .facts span { font-size: 14px; }
   .box { padding: 18px; border-radius: 20px; } .seg { display: grid; } .seg button { padding: 0 8px; } .opt { float: none; }
   .cups { gap: 6px; } .cups label { min-height: 118px; padding: 8px 2px; border-radius: 14px; font-size: 12.5px; } .cups img { height: 52px; margin-bottom: 6px; } .cups small { font-size: 12px; }
 }
@@ -234,11 +236,12 @@ dialog form button { width: 44px; height: 44px; border: 0; border-radius: 50%; b
 </head>
 <body>
 <svg class="sr" aria-hidden="true"><symbol id="tk" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 6.5 5 9l4.6-5.6"/></symbol></svg>
-<div class="wrap">
-<header>
+<canvas id="wave" aria-hidden="true"></canvas>
+<header><div class="wrap">
   <a class="brand" href="#top"><img src="media/icon.webp" alt="" width="34" height="34">原聲 <span>by N</span></a>
   <a class="btn sm" href="#install">安裝</a>
-</header>
+</div></header>
+<div class="wrap">
 
 <main id="top">
   <div class="hero">
@@ -248,7 +251,7 @@ dialog form button { width: 44px; height: 44px; border: 0; border-radius: 50%; b
       <p class="lede rv" style="transition-delay:.14s">按住一個鍵說話，字就出現在游標的地方。<span>聽和整理，都在你自己的 Mac 裡完成。</span></p>
       <div class="cta rv" style="transition-delay:.2s">
         <a class="btn" href="#install">裝一份到我的 Mac</a>
-        <button class="btn ghost" id="watch" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.6 6z" fill="currentColor"/></svg>看影片 1:53</button>
+        <a class="btn ghost" id="watch" href="#film"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.6 6z" fill="currentColor"/></svg>看影片 1:53</a>
       </div>
       <p class="free rv" style="transition-delay:.26s">自己用免費，不用註冊。需要 Apple 晶片的 Mac。</p>
     </div>
@@ -277,7 +280,7 @@ dialog form button { width: 44px; height: 44px; border: 0; border-radius: 50%; b
           <p class="toast" id="toast">沒有網路，照樣打得出來</p>
         </div>
         <div class="hud">
-          <p class="said" id="said" aria-hidden="true"><b>我說</b><span id="raw"></span></p>
+          <p class="said" id="said" aria-hidden="true"><b>我說</b><span class="tail"><span id="raw"></span></span></p>
           <div class="pill" id="pill" data-s="hide" aria-hidden="true"></div>
           <div class="keys">
             <button class="key" id="fn" type="button" aria-label="按住這顆鍵，示範一次"><b>fn</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.6 2.4 2.6 13.6 0 16M10 2c-2.6 2.4-2.6 13.6 0 16"/></svg></button>
@@ -293,6 +296,13 @@ dialog form button { width: 44px; height: 44px; border: 0; border-radius: 50%; b
 </div>
 
 <section class="dark">
+  <div class="film rv" id="film">
+    <video controls playsinline preload="none" poster="media/launch-poster.jpg" aria-label="原聲的介紹影片，1 分 53 秒">
+      <source src="media/ownvoice-launch.mp4" type="video/mp4">
+      <track kind="captions" srclang="zh-Hant" label="繁體中文" src="media/ownvoice-launch.vtt">
+      <a href="media/ownvoice-launch.mp4">看介紹影片</a>
+    </video>
+  </div>
   <div class="wrap">
     <div class="rv">
       <p class="kick">我自己每天在用</p>
@@ -376,14 +386,6 @@ dialog form button { width: 44px; height: 44px; border: 0; border-radius: 50%; b
   </footer>
 </div>
 
-<dialog id="film" aria-label="原聲的介紹影片">
-  <video controls playsinline preload="none" poster="media/launch-poster.jpg">
-    <source src="media/ownvoice-launch.mp4" type="video/mp4">
-    <track kind="captions" srclang="zh-Hant" label="繁體中文" src="media/ownvoice-launch.vtt">
-  </video>
-  <form method="dialog"><button aria-label="關閉影片">×</button></form>
-</dialog>
-
 <script>
 document.documentElement.classList.add('js');
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -391,16 +393,32 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TICK = '<svg viewBox="0 0 12 12"><use href="#tk"/></svg>';
 
+// ── 背景：十二條流動的聲音線。示範在錄音的時候，它會跟著動起來；往下捲，它也跟著流 ──
+const cv = $('#wave'), cx = cv.getContext('2d'); let W = 0, H = 0, want = .18, lvl = .18, drift = 0, lastY = scrollY;
+function paint(ms) {
+  const t = ms / 1000; lvl += (want - lvl) * .05; drift += (scrollY - lastY) * .0021; lastY = scrollY;
+  cx.clearRect(0, 0, W, H); cx.lineWidth = 1.15;
+  const mid = H * (W < 700 ? .5 : .56), amp = Math.min(H * .12, 104) * (.62 + lvl * .9), fan = Math.min(132, H * .15), step = Math.max(10, W / 100), f = t * .3 + drift;
+  for (let i = 0; i < 12; i++) { const u = i / 11 - .5; cx.beginPath();
+    for (let x = -step; x <= W + step; x += step) { const p = x / W, env = Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, p))), .8);
+      const y = mid + u * fan * (.25 + .75 * env) + env * amp * (.6 * Math.sin(6.4 * p + f + i * .2) + .3 * Math.sin(13.3 * p - f * .7 + i * .34) + .32 * Math.sin(3 * p + f * .4 + i * .5));
+      x < 0 ? cx.moveTo(x, y) : cx.lineTo(x, y); }
+    cx.strokeStyle = `rgba(31,102,79,${(.1 + .17 * (1 - Math.abs(u) * 2)).toFixed(3)})`; cx.stroke(); }
+}
+function fit() { const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); if (calm) paint(4000); }
+addEventListener('resize', fit); fit();
+if (!calm) { const loop = ms => { paint(ms); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+
 // ── 舞台 ──────────────────────────────────────────────
 const stage = $('#stage'), pill = $('#pill'), said = $('#said'), raw = $('#raw'), fn = $('#fn'), k2 = $('#k2'), hint = $('#hint'), cap = $('#cap'), tabs = $$('.tabs button');
 let run = 0, mode = 0, touring = !calm, held = false, seen = false, t0 = 0, raf = 0;
 const letGo = () => new Promise(r => { const w = () => held ? setTimeout(w, 40) : r(); w(); });
-const swap = (el, fn2) => { el.classList.add('swap'); setTimeout(() => { fn2(); el.classList.remove('swap'); }, 170); };
+const swap = (el, fn2) => { const k = el._k = (el._k || 0) + 1; el.classList.add('swap'); setTimeout(() => { if (el._k !== k) return; fn2(); el.classList.remove('swap'); }, 170); };   // 只有最後一次換字算數
 function setPill(s, text = '') {
-  cancelAnimationFrame(raf);
+  cancelAnimationFrame(raf); want = s === 'rec' ? 1 : s === 'think' ? .55 : .18;
   const html = s === 'rec' ? `<span class="bars">${'<i></i>'.repeat(16)}</span><time>${text || '0:00'}</time><i class="sq"></i>`
     : s === 'think' ? `<span class="dash"><i></i><i></i><i></i></span>${text}` : s === 'done' ? TICK + text : '';
-  if (pill.dataset.s === 'hide' || s === 'hide') { pill.innerHTML = html || pill.innerHTML; pill.dataset.s = s; } else swap(pill, () => { pill.innerHTML = html; pill.dataset.s = s; });
+  if (pill.dataset.s === 'hide' || s === 'hide') { pill._k = (pill._k || 0) + 1; pill.classList.remove('swap'); pill.innerHTML = html || pill.innerHTML; pill.dataset.s = s; } else swap(pill, () => { pill.innerHTML = html; pill.dataset.s = s; });
   if (s === 'rec') { t0 = performance.now(); const fixed = !!text; const beat = now => {
     const bars = pill.querySelectorAll('.bars i'), t = (now - t0) / 1000;
     bars.forEach((b, i) => b.style.height = (4 + 17 * Math.abs(Math.sin(t * 7.3 + i * 1.7) * Math.sin(t * 2.1 + i * .6)) * (.45 + .55 * Math.sin(i / 15 * Math.PI))) + 'px');
@@ -492,10 +510,11 @@ const reveal = new IntersectionObserver(es => es.forEach(en => { if (!en.isInter
 $$('.rv').forEach(el => reveal.observe(el));
 
 // ── 影片、安裝、請喝一杯 ──────────────────────────────
-const film = $('#film'), video = film.querySelector('video');
-$('#watch').onclick = () => { film.showModal(); video.play().catch(() => {}); };
-film.addEventListener('close', () => video.pause());
-film.addEventListener('click', e => { if (e.target === film) film.close(); });
+// 影片內嵌在頁面上：封面已經畫了播放鍵，按下去才換成瀏覽器的控制列
+const video = $('#film video'), playBtn = Object.assign(document.createElement('button'), { className: 'play', type: 'button', ariaLabel: '播放介紹影片，1 分 53 秒' });
+video.controls = false; video.after(playBtn);
+const roll = () => { if (video.controls) return; playBtn.hidden = true; video.controls = true; video.play().catch(() => {}); };
+playBtn.onclick = roll; $('#watch').addEventListener('click', roll);
 const segs = $$('[role=tab]');
 const show = t => segs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
 segs.forEach((t, i) => { t.onclick = () => show(t); t.onkeydown = e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = segs[1 - i]; show(n); n.focus(); } }; });
