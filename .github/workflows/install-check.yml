@@ -1,5 +1,6 @@
 # 在乾淨的 Mac 上照說明從零安裝一次。每次改到安裝或程式時自動跑，也可以手動按。
-# 「完整」那一項會真的下載模型；其餘只裝到建置完成，確認各版 macOS 都編得過。
+# 「完整」那一項會真的下載模型並聽寫一句；另一項只裝到建置完成，確認 macOS 15 也編得過。
+# GitHub 已經不提供 macOS 14 的機器（2026-12），所以 14 沒有辦法在這裡測。
 name: 乾淨的 Mac 試裝
 on:
   workflow_dispatch:
@@ -14,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-14, macos-15, macos-26]
+        os: [macos-15]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
