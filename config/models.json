@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "roles": {
+    "ownvoice.asr": {
+      "model": "mlx-community/whisper-large-v3-turbo",
+      "backend": "mlx-whisper",
+      "revision": "a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb",
+      "download_bytes": 1613979758,
+      "label": "Whisper large-v3-turbo・本機語音辨識"
+    },
+    "ownvoice.polish": {
+      "model": "mlx-community/Qwen3-1.7B-4bit",
+      "backend": "mlx-lm",
+      "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+      "download_bytes": 984015687,
+      "label": "Qwen3 1.7B・本機文字整理"
+    },
+    "ownvoice.tts": {
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
+      "backend": "mlx-audio",
+      "revision": "e7dd0585652209fa0d7783659aad4e8a324de11c",
+      "download_bytes": 3104156243,
+      "label": "Qwen3 TTS 1.7B・本機個人聲音"
+    },
+    "ownvoice.rewrite": {
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "backend": "mlx-lm",
+      "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+      "download_bytes": 2278969756,
+      "label": "整理版模型 Qwen3 4B"
+    }
+  },
+  "max_download_bytes": 8500000000,
+  "notes": "Local-only roles; revision records reproducible model snapshots. Models are downloaded separately and are not bundled in this repository. Voice synthesis uses reference audio, not automatic fine-tuning."
+}

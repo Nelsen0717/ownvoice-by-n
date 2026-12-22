@@ -1,0 +1,592 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "moe-garbage",
+      "title": "教育部《國語辭典簡編本》：垃圾分類",
+      "url": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=13231&la=0&powerMode=0",
+      "scope": "詞條音讀；不是全體台灣人的使用比例。"
+    },
+    {
+      "id": "moe-single-reading",
+      "title": "教育部《國語辭典簡編本》編輯凡例：單一音讀",
+      "url": "https://dict.concised.moe.edu.tw/page.jsp?ID=55&la=0&powerMode=0",
+      "scope": "固定輕聲、辨義輕聲、一與不的變調、角色的讀音及語音；本調與變調分開記錄。"
+    },
+    {
+      "id": "moe-bank",
+      "title": "教育部《重編國語辭典修訂本》：銀行",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=156656&q=1&word=%E9%8A%80%E8%A1%8C",
+      "scope": "現代金融機構義的詞條音讀；只取本案例相關詞義。"
+    },
+    {
+      "id": "moe-walk",
+      "title": "教育部《國語辭典簡編本》：步行",
+      "url": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=2374&la=1&powerMode=0",
+      "scope": "徒步行走義的詞條音讀。"
+    },
+    {
+      "id": "moe-again",
+      "title": "教育部《國語辭典簡編本》：重新",
+      "url": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=33086&la=0&powerMode=0",
+      "scope": "再一次、從頭開始義的詞條音讀。"
+    },
+    {
+      "id": "moe-important",
+      "title": "教育部《國語辭典簡編本》：重要",
+      "url": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=31336&la=0&powerMode=0",
+      "scope": "重大且緊要義的詞條音讀。"
+    },
+    {
+      "id": "moe-music",
+      "title": "教育部《重編國語辭典修訂本》：音樂",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=156330&q=1&word=%E9%9F%B3%E6%A8%82",
+      "scope": "音樂義的詞條音讀；不外推至樂的其他詞義。"
+    },
+    {
+      "id": "moe-happy",
+      "title": "教育部《國語辭典簡編本》：快樂",
+      "url": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=18682&la=0&powerMode=0",
+      "scope": "愉悅義的詞條音讀。"
+    },
+    {
+      "id": "moe-polyphonic",
+      "title": "教育部《國語辭典簡編本》編輯凡例：多音音讀",
+      "url": "https://dict.concised.moe.edu.tw/page.jsp?ID=56",
+      "scope": "相親依互相親近或婚配會面之詞義分音。"
+    },
+    {
+      "id": "lu-chuang-baayen-2026",
+      "title": "Lu、Chuang、Baayen：台灣華語自發口語的 T2-T3 與 T3-T3 變調研究（v3）",
+      "url": "https://arxiv.org/html/2408.15747v3",
+      "scope": "作者預印本，2026-03-17；本文實例含了解、只有。記錄本調、連讀與語境變異，不能把每次語音化約成固定音高曲線。"
+    },
+    {
+      "id": "sinica-tmc",
+      "title": "中央研究院語言學研究所：華語口語語料庫列表",
+      "url": "https://tmc.ling.sinica.edu.tw/corpus_list_en/",
+      "scope": "台灣華語對話、社會語音語料及外語詞項；支持把中英夾雜列為獨立觀察類，不提供 Brain、Claude、Reels 的指定讀音。"
+    },
+    {
+      "id": "moe-polyphone-1999",
+      "title": "教育部《國語一字多音審訂表》（88 年 3 月公告）",
+      "url": "https://language.moe.gov.tw/001/Upload/Files/wxiao89/a.pdf",
+      "scope": "字音規範背景；前言明列連讀變調不在審查範圍，不能單靠此表評判自然語流。"
+    },
+    {
+      "id": "moe-research",
+      "title": "教育部《國語辭典簡編本》：研究",
+      "url": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=41673&q=1",
+      "scope": "完整詞彙的辭典音讀；不提供全體台灣人的實際使用比例，也不代表使用者已選為偏好。"
+    },
+    {
+      "id": "moe-week",
+      "title": "教育部《國語辭典簡編本》：星期",
+      "url": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=28118&la=0&powerMode=0",
+      "scope": "完整詞彙的辭典音讀；不提供全體台灣人的實際使用比例，也不代表使用者已選為偏好。"
+    },
+    {
+      "id": "moe-expect",
+      "title": "教育部《國語辭典簡編本》：期待",
+      "url": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=24459&la=0&powerMode=0",
+      "scope": "完整詞彙的辭典音讀；不提供全體台灣人的實際使用比例，也不代表使用者已選為偏好。"
+    },
+    {
+      "id": "moe-enterprise",
+      "title": "教育部《國語辭典簡編本》：企業",
+      "url": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=24650&la=0&powerMode=0",
+      "scope": "完整詞彙的辭典音讀；不提供全體台灣人的實際使用比例，也不代表使用者已選為偏好。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "lexical-research",
+      "category": "lexical_tone",
+      "pattern": "研究",
+      "example": "這個做法還值得再研究。",
+      "readings": [
+        {
+          "zhuyin": "ㄧㄢˊ ㄐㄧㄡˋ",
+          "scope": "教育部「研究」詞條全詞音讀。"
+        }
+      ],
+      "source_ids": [
+        "moe-research"
+      ],
+      "automation": "observe_only",
+      "note": "來源的研究涵蓋探索與商量義；辭典音讀與個人候選驗收是不同性質的證據。"
+    },
+    {
+      "id": "lexical-week",
+      "category": "lexical_tone",
+      "pattern": "星期",
+      "example": "我們下星期再確認時間。",
+      "readings": [
+        {
+          "zhuyin": "ㄒㄧㄥ ㄑㄧˊ",
+          "scope": "教育部「星期」詞條全詞音讀。"
+        }
+      ],
+      "source_ids": [
+        "moe-week"
+      ],
+      "automation": "observe_only",
+      "note": "觀察期的詞彙聲調；不將日期內容改寫成另一個日期。"
+    },
+    {
+      "id": "lexical-expect",
+      "category": "lexical_tone",
+      "pattern": "期待",
+      "example": "我很期待看到實際結果。",
+      "readings": [
+        {
+          "zhuyin": "ㄑㄧˊ ㄉㄞˋ",
+          "scope": "教育部「期待」詞條全詞音讀。"
+        }
+      ],
+      "source_ids": [
+        "moe-expect"
+      ],
+      "automation": "observe_only",
+      "note": "觀察期的詞彙聲調；不由詞條推斷本人期望強度或情緒。"
+    },
+    {
+      "id": "lexical-enterprise",
+      "category": "lexical_tone",
+      "pattern": "企業",
+      "example": "這個方法適合什麼企業使用？",
+      "readings": [
+        {
+          "zhuyin": "ㄑㄧˋ ㄧㄝˋ",
+          "scope": "教育部「企業」詞條全詞音讀。"
+        }
+      ],
+      "source_ids": [
+        "moe-enterprise"
+      ],
+      "automation": "observe_only",
+      "note": "記錄教育部企業詞條音讀；不把其他語境的企字全部改成同一音。"
+    },
+    {
+      "id": "lexical-garbage",
+      "category": "lexical_reading",
+      "pattern": "垃圾分類",
+      "example": "請先做好垃圾分類，再拿出去。",
+      "readings": [
+        {
+          "zhuyin": "ㄌㄜˋ ㄙㄜˋ ㄈㄣ ㄌㄟˋ",
+          "scope": "教育部詞條「垃圾分類」全詞音讀。"
+        }
+      ],
+      "source_ids": [
+        "moe-garbage"
+      ],
+      "automation": "observe_only",
+      "note": "記錄台灣辭典讀音；辨識文字正確並不等於已核聽出這個音。"
+    },
+    {
+      "id": "lexical-role",
+      "category": "lexical_reading",
+      "pattern": "角色",
+      "example": "這個工具在流程裡扮演什麼角色，得先說清楚。",
+      "readings": [
+        {
+          "zhuyin": "ㄐㄩㄝˊ ㄙㄜˋ",
+          "scope": "僅「角色」；凡例的主要讀音。"
+        },
+        {
+          "zhuyin": "ㄐㄧㄠˇ ㄙㄜˋ",
+          "scope": "僅「角色」；同一凡例另列的語音。"
+        }
+      ],
+      "source_ids": [
+        "moe-single-reading"
+      ],
+      "automation": "observe_only",
+      "note": "來源同時記錄兩種讀法，不據此推斷某人或全台比例，也不自動糾正任一變體。"
+    },
+    {
+      "id": "polyphone-bank",
+      "category": "context_polyphone",
+      "pattern": "銀行",
+      "example": "銀行開戶需要帶哪些文件？",
+      "readings": [
+        {
+          "zhuyin": "ㄧㄣˊ ㄏㄤˊ",
+          "scope": "僅「銀行」；金融機構義。"
+        }
+      ],
+      "source_ids": [
+        "moe-bank"
+      ],
+      "automation": "observe_only",
+      "note": "行在銀行與步行不同；完整詞彙已足以辨義，無須限制後接開戶。"
+    },
+    {
+      "id": "polyphone-walk",
+      "category": "context_polyphone",
+      "pattern": "步行",
+      "example": "今天時間夠，我想步行回家。",
+      "readings": [
+        {
+          "zhuyin": "ㄅㄨˋ ㄒㄧㄥˊ",
+          "scope": "僅「步行」；行走義。"
+        }
+      ],
+      "source_ids": [
+        "moe-walk"
+      ],
+      "automation": "observe_only",
+      "note": "不以單一「行」字套全域替換。"
+    },
+    {
+      "id": "polyphone-restart",
+      "category": "context_polyphone",
+      "pattern": "重新",
+      "example": "這段先停下來，我們重新開始。",
+      "readings": [
+        {
+          "zhuyin": "ㄔㄨㄥˊ ㄒㄧㄣ",
+          "scope": "僅「重新」；再一次義。"
+        }
+      ],
+      "source_ids": [
+        "moe-again"
+      ],
+      "automation": "observe_only",
+      "note": "與重要的重分開觀察；保留原文。"
+    },
+    {
+      "id": "polyphone-important",
+      "category": "context_polyphone",
+      "pattern": "重要",
+      "example": "這份重要文件先存好。",
+      "readings": [
+        {
+          "zhuyin": "ㄓㄨㄥˋ ㄧㄠˋ",
+          "scope": "僅「重要」；重大緊要義。"
+        }
+      ],
+      "source_ids": [
+        "moe-important"
+      ],
+      "automation": "observe_only",
+      "note": "不能把重字固定讀成重新的音。"
+    },
+    {
+      "id": "polyphone-music",
+      "category": "context_polyphone",
+      "pattern": "音樂",
+      "example": "背景音樂可以再小聲一點。",
+      "readings": [
+        {
+          "zhuyin": "ㄧㄣ ㄩㄝˋ",
+          "scope": "僅「音樂」；詞條音讀。"
+        }
+      ],
+      "source_ids": [
+        "moe-music"
+      ],
+      "automation": "observe_only",
+      "note": "與快樂的樂分開；來源未指定整句重音。"
+    },
+    {
+      "id": "polyphone-happy",
+      "category": "context_polyphone",
+      "pattern": "快樂",
+      "example": "今天很快樂，事情終於做完了。",
+      "readings": [
+        {
+          "zhuyin": "ㄎㄨㄞˋ ㄌㄜˋ",
+          "scope": "僅「快樂」；愉悅義。"
+        }
+      ],
+      "source_ids": [
+        "moe-happy"
+      ],
+      "automation": "observe_only",
+      "note": "不從文字推斷說話人的情緒強弱。"
+    },
+    {
+      "id": "sandhi-ordinal",
+      "category": "tone_sandhi",
+      "pattern": "第一名",
+      "example": "這次拿到第一名，大家都很開心。",
+      "readings": [
+        {
+          "zhuyin": "ㄉㄧˋ ㄧ ㄇㄧㄥˊ",
+          "scope": "「第一名」全詞；凡例序數用法標本調。"
+        }
+      ],
+      "source_ids": [
+        "moe-single-reading"
+      ],
+      "automation": "observe_only",
+      "note": "一的序數與語流變調分開；不是所有一字都要改調。"
+    },
+    {
+      "id": "sandhi-one-purpose",
+      "category": "tone_sandhi",
+      "pattern": "一心一意",
+      "example": "先一心一意把這件事做完。",
+      "readings": [
+        {
+          "zhuyin": "ㄧ ㄒㄧㄣ ㄧ ㄧˋ",
+          "scope": "「一心一意」全詞；凡例列本調。"
+        },
+        {
+          "zhuyin": "ㄧˋ ㄒㄧㄣ ㄧˊ ㄧˋ",
+          "scope": "「一心一意」全詞；凡例另標連讀變調。"
+        }
+      ],
+      "source_ids": [
+        "moe-single-reading"
+      ],
+      "automation": "observe_only",
+      "note": "本調和連讀音是兩個描述層次，不能當成兩種拼字。"
+    },
+    {
+      "id": "sandhi-one-new",
+      "category": "tone_sandhi",
+      "pattern": "面目一新",
+      "example": "整理完之後，整個工作區面目一新。",
+      "readings": [
+        {
+          "zhuyin": "ㄇㄧㄢˋ ㄇㄨˋ ㄧ ㄒㄧㄣ",
+          "scope": "「面目一新」全詞；凡例本調。"
+        },
+        {
+          "zhuyin": "ㄇㄧㄢˋ ㄇㄨˋ ㄧˋ ㄒㄧㄣ",
+          "scope": "「面目一新」全詞；凡例連讀變調。"
+        }
+      ],
+      "source_ids": [
+        "moe-single-reading"
+      ],
+      "automation": "observe_only",
+      "note": "一在陰平前的連讀例；不改逐字稿的一。"
+    },
+    {
+      "id": "sandhi-not-pain",
+      "category": "tone_sandhi",
+      "pattern": "不痛不癢",
+      "example": "這個回饋不痛不癢，還看不出具體問題。",
+      "readings": [
+        {
+          "zhuyin": "ㄅㄨˋ ㄊㄨㄥˋ ㄅㄨˋ ㄧㄤˇ",
+          "scope": "「不痛不癢」全詞；凡例本調。"
+        },
+        {
+          "zhuyin": "ㄅㄨˊ ㄊㄨㄥˋ ㄅㄨˋ ㄧㄤˇ",
+          "scope": "「不痛不癢」全詞；凡例連讀變調。"
+        }
+      ],
+      "source_ids": [
+        "moe-single-reading"
+      ],
+      "automation": "observe_only",
+      "note": "同一詞內兩個不的後續聲調不同；兩個否定字都必須保留。"
+    },
+    {
+      "id": "sandhi-not-moving",
+      "category": "tone_sandhi",
+      "pattern": "不動聲色",
+      "example": "他不動聲色地把問題處理好了。",
+      "readings": [
+        {
+          "zhuyin": "ㄅㄨˋ ㄉㄨㄥˋ ㄕㄥ ㄙㄜˋ",
+          "scope": "「不動聲色」全詞；凡例本調。"
+        },
+        {
+          "zhuyin": "ㄅㄨˊ ㄉㄨㄥˋ ㄕㄥ ㄙㄜˋ",
+          "scope": "「不動聲色」全詞；凡例連讀變調。"
+        }
+      ],
+      "source_ids": [
+        "moe-single-reading"
+      ],
+      "automation": "observe_only",
+      "note": "觀察不在去聲前的變調，不以同音字代換正式輸出文字。"
+    },
+    {
+      "id": "neutral-mother",
+      "category": "neutral_tone",
+      "pattern": "媽媽",
+      "example": "我晚一點打電話給媽媽。",
+      "readings": [
+        {
+          "zhuyin": "ㄇㄚ ˙ㄇㄚ",
+          "scope": "僅「媽媽」；凡例固定輕聲標音。"
+        }
+      ],
+      "source_ids": [
+        "moe-single-reading"
+      ],
+      "automation": "observe_only",
+      "note": "字典標音是參照；不能據此判定所有台灣人自然語流都必須弱化第二字。"
+    },
+    {
+      "id": "neutral-table",
+      "category": "neutral_tone",
+      "pattern": "桌子",
+      "example": "先整理桌子，再開始工作。",
+      "readings": [
+        {
+          "zhuyin": "ㄓㄨㄛ ˙ㄗ",
+          "scope": "僅「桌子」；凡例固定輕聲標音。"
+        }
+      ],
+      "source_ids": [
+        "moe-single-reading"
+      ],
+      "automation": "observe_only",
+      "note": "輕聲與實際時長、重音分開；沒有核聽就不能宣告已驗證。"
+    },
+    {
+      "id": "sandhi-understand",
+      "category": "tone_sandhi",
+      "pattern": "了解",
+      "example": "我想先了解意思，再決定怎麼寫。",
+      "readings": [
+        {
+          "zhuyin": "ㄌㄧㄠˇ ㄐㄧㄝˇ",
+          "scope": "僅「了解」；研究標記的詞彙本調，原文以拼音記錄，此處對應注音。"
+        },
+        {
+          "zhuyin": "ㄌㄧㄠˊ ㄐㄧㄝˇ",
+          "scope": "僅「了解」；T3-T3 連讀變調的音類表示，不是每段語音的精確音高。"
+        }
+      ],
+      "source_ids": [
+        "lu-chuang-baayen-2026"
+      ],
+      "automation": "observe_only",
+      "note": "作者展示了解在不同語境的音高差異；不能由 ASR 漢字或單一固定 F0 門檻驗證。"
+    },
+    {
+      "id": "sandhi-only",
+      "category": "tone_sandhi",
+      "pattern": "只有",
+      "example": "這次只有兩個地方需要調整。",
+      "readings": [
+        {
+          "zhuyin": "ㄓˇ ㄧㄡˇ",
+          "scope": "僅「只有」；研究標記的詞彙本調，轉寫為注音。"
+        },
+        {
+          "zhuyin": "ㄓˊ ㄧㄡˇ",
+          "scope": "僅「只有」；T3-T3 變調音類示意，不指定跨詞第三聲鏈的所有表面音。"
+        }
+      ],
+      "source_ids": [
+        "lu-chuang-baayen-2026"
+      ],
+      "automation": "observe_only",
+      "note": "後接兩等第三聲時，需結合語句分組與實際語音；只命中完整詞彙不代表已確認變調。"
+    },
+    {
+      "id": "mixed-claude",
+      "category": "code_switching",
+      "pattern": "Claude",
+      "example": "我想用 Claude 整理筆記，再自己看一次。",
+      "readings": [],
+      "source_ids": [
+        "sinica-tmc"
+      ],
+      "automation": "observe_only",
+      "note": "完整專名觀察；來源僅支持外語詞項獨立處理，不提供 Claude 指定讀音。不硬造注音或自動翻譯品牌；英文字邊界需避免命中更長名稱的一部分。"
+    },
+    {
+      "id": "mixed-reels",
+      "category": "code_switching",
+      "pattern": "Reels",
+      "example": "我打算把影片放上Reels。",
+      "readings": [],
+      "source_ids": [
+        "sinica-tmc"
+      ],
+      "automation": "observe_only",
+      "note": "完整專名觀察；來源未驗證 Reels 的指定口音。不硬造注音；英文字邊界需避免命中更長名稱的一部分。"
+    },
+    {
+      "id": "mixed-brain",
+      "category": "code_switching",
+      "pattern": "Brain",
+      "example": "先把這個決定放進 Brain。",
+      "readings": [],
+      "source_ids": [
+        "sinica-tmc"
+      ],
+      "automation": "observe_only",
+      "note": "本專案的完整專名觀察；來源未提供 Brain 的指定讀音。僅保全詞形，不將 Brainstorm 的一部分當成此專名。"
+    },
+    {
+      "id": "polyphone-matchmaking",
+      "category": "meaning_boundary_example",
+      "pattern": "安排相親",
+      "example": "朋友幫他安排相親。",
+      "readings": [
+        {
+          "zhuyin": "ㄒㄧㄤˋ ㄑㄧㄣ",
+          "scope": "僅「相親」；介紹婚配對象的會面義。"
+        }
+      ],
+      "source_ids": [
+        "moe-polyphonic"
+      ],
+      "automation": "observe_only",
+      "note": "詞義邊界示範，非台灣日用核心頻率清單。情境區分詞義；精確字串命中仍不能排除引述或其他語境。"
+    },
+    {
+      "id": "polyphone-affection",
+      "category": "meaning_boundary_example",
+      "pattern": "彼此相親",
+      "example": "雖然不住一起，家人仍然彼此相親。",
+      "readings": [
+        {
+          "zhuyin": "ㄒㄧㄤ ㄑㄧㄣ",
+          "scope": "僅「相親」；互相親近義。"
+        }
+      ],
+      "source_ids": [
+        "moe-polyphonic"
+      ],
+      "automation": "observe_only",
+      "note": "詞義邊界示範，非台灣日用核心頻率清單。與婚配義分開；例句由本專案撰寫。"
+    },
+    {
+      "id": "neutral-tunnel",
+      "category": "meaning_boundary_example",
+      "pattern": "走進地道",
+      "example": "我們跟著導覽走進地道。",
+      "readings": [
+        {
+          "zhuyin": "ㄉㄧˋ ㄉㄠˋ",
+          "scope": "僅「地道」；地下通道義。"
+        }
+      ],
+      "source_ids": [
+        "moe-single-reading"
+      ],
+      "automation": "observe_only",
+      "note": "詞義邊界示範，非台灣日用核心頻率清單。這個例子以詞義排除正宗義的輕聲讀法。"
+    },
+    {
+      "id": "neutral-authentic",
+      "category": "meaning_boundary_example",
+      "pattern": "地道口味",
+      "example": "他想把家鄉的地道口味留下來。",
+      "readings": [
+        {
+          "zhuyin": "ㄉㄧˋ ˙ㄉㄠ",
+          "scope": "僅「地道」；正宗義。"
+        }
+      ],
+      "source_ids": [
+        "moe-single-reading"
+      ],
+      "automation": "observe_only",
+      "note": "詞義邊界示範，非台灣日用核心頻率清單。不應將字形自動改成道地；口語是否選用此詞與讀音是不同問題。"
+    }
+  ]
+}

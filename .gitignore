@@ -1,0 +1,11 @@
+# 安裝時在你的電腦上產生的東西，不要上傳。.local-signing/ 裡是你這份原聲的簽章私鑰。
+.local-signing/
+.local-signing.incomplete-*/
+.venv/
+.venv.broken-*/
+.build/
+dist/
+models/
+__pycache__/
+*.pyc
+.DS_Store

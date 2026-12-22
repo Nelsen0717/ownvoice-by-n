@@ -1,0 +1,55 @@
+# 在乾淨的 Mac 上照說明從零安裝一次。每次改到安裝或程式時自動跑，也可以手動按。
+# 「完整」那一項會真的下載模型；其餘只裝到建置完成，確認各版 macOS 都編得過。
+name: 乾淨的 Mac 試裝
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["Sources/**", "meeting/**", "engine/**", "scripts/**", "config/**", ".github/workflows/install-check.yml"]
+permissions:
+  contents: read
+jobs:
+  build:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: 這台的系統與工具
+        run: sw_vers; swift --version; sysctl -n hw.memsize; df -h / | tail -1
+      - name: 只檢查
+        run: bash scripts/install.sh --check --auto
+      - name: 從零安裝（不下載模型）
+        run: bash scripts/install.sh --auto --skip-models --no-open
+      - name: App 簽章與最低系統版本
+        run: |
+          codesign --verify --deep --strict ~/Applications/原聲.app
+          otool -l ~/Applications/原聲.app/Contents/MacOS/OwnVoice | grep -A3 LC_BUILD_VERSION
+      - name: 分人工具有沒有建成
+        run: ls ~/Applications/原聲.app/Contents/Helpers || echo "這一版系統建不出分人工具，會議不會分出誰在說話"
+  full:
+    name: 完整安裝到能聽寫
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: 從零安裝（含模型）
+        run: bash scripts/install.sh --auto --no-open
+      - name: 體檢
+        run: bash scripts/doctor.sh
+      - name: 聽寫一句合成語音
+        run: |
+          say -v Meijia -o hello.aiff "明天下午四點跟設計團隊開會" || say -o hello.aiff "hello, this is a test"
+          afconvert -f WAVE -d LEI16@16000 -c 1 hello.aiff hello.wav
+          sandbox-exec -f engine/local-only.sb .venv/bin/python -c "
+          import sys; sys.path.insert(0, 'engine')
+          from server import Engine
+          engine = Engine(read_only_learning=True)
+          text = engine.transcribe({'audio_path': 'hello.wav'})['text']
+          print('聽寫結果：', text)
+          assert text.strip()
+          "

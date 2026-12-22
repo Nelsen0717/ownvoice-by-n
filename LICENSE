@@ -1,0 +1,44 @@
+原聲 by N (OwnVoice)
+Copyright (c) 2026 Nelsen Chen
+
+License
+-------
+This software is licensed under the PolyForm Noncommercial License 1.0.0.
+Full terms: https://polyformproject.org/licenses/noncommercial/1.0.0
+
+Required Notice: Copyright (c) 2026 Nelsen Chen
+
+Additional permission
+---------------------
+In addition to the purposes permitted by the license above, the licensor permits
+any individual to use the software for their own work, including paid work, at no
+charge.
+
+This additional permission does not extend to:
+
+  - an organization providing the software to its staff or customers;
+  - selling, renting, hosting or redistributing the software for a fee or other
+    commercial advantage;
+  - including the software, or a substantial part of it, in a product or service
+    that is offered commercially.
+
+These uses require a separate commercial license from the licensor.
+
+Commercial licensing
+--------------------
+To ask for a commercial license (a license fee or a revenue share, by agreement),
+open an issue in this repository.
+
+Third-party components
+----------------------
+The open-source models and tools that this software uses keep their own licenses.
+See docs/THIRD_PARTY.md and docs/licenses/.
+
+中文說明（方便閱讀；條款以上面的英文為準）
+----------------------------------------
+- 你自己用，免費，包含用在你自己的工作上。
+- 可以看程式碼、可以改給自己用；在非商業的前提下可以分享，分享時要附上這份聲明。
+- 公司提供給員工或客戶使用、拿去賣或出租、架成收費的服務、放進收費的產品裡，
+  要先取得商用授權（授權金或分潤，另外談）。
+- 要談商用授權，請在這個 repo 開一則 issue。
+- 原聲用到的開源模型與工具，各自適用它們自己的授權，清單在 docs/THIRD_PARTY.md。
